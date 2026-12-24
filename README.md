@@ -2,6 +2,9 @@
 
 The community plugin store for MixerCraft.
 
+> [!NOTE]
+> This repository is a draft and is still being built. Profiles and file formats may change.
+
 **Browse and search:** `https://mixercraft.github.io/MixerCraft-Plugins/` (once GitHub Pages is switched on, see below).
 Inside MixerCraft, open **Store › Plugins** to search and install directly.
 
