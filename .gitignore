@@ -1,0 +1,4 @@
+# Built by scripts/build_index.py --out site (published by the Pages workflow, not committed)
+site/
+__pycache__/
+*.pyc
