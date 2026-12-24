@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f6f8; --card:#fff; --text:#1c1c22; --muted:#666672; --line:#dcdce4; --accent:#3563d9; --chip:#e9ecf8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16161b; --card:#202027; --text:#ececf2; --muted:#9a9aa8; --line:#33333d; --accent:#7ea2ff; --chip:#2b2f45; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:28px 20px 8px; max-width:1200px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:26px; } header p { margin:0; color:var(--muted); }
+  .bar { max-width:1200px; margin:14px auto 6px; padding:0 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  input[type=search], select { padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); font:inherit; }
+  input[type=search] { flex:1 1 260px; min-width:200px; }
+  .count { color:var(--muted); margin-left:auto; }
+  main { max-width:1200px; margin:0 auto; padding:8px 20px 40px; display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .maker { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  h2 { margin:0; font-size:18px; } h2 small { color:var(--muted); font-weight:400; font-size:13px; margin-left:6px; }
+  .desc { font-size:14px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:var(--chip); border-radius:999px; padding:2px 9px; font-size:12px; }
+  .actions { margin-top:auto; display:flex; gap:8px; padding-top:6px; }
+  a.btn { text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--line); color:var(--text); font-size:14px; }
+  a.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:40px 0; }
+  footer { max-width:1200px; margin:0 auto; padding:0 20px 30px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MixerCraft Plugins</h1>
+  <p>Plugins for MixerCraft. Install them from <em>Store &rsaquo; Plugins</em> inside MixerCraft, or download a package and use <em>Plugins &rsaquo; Install from file</em>. Plugins run code on your computer: install only ones you trust.</p>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="Search by name, author, feature or tag" aria-label="Search">
+  <select id="tag" aria-label="Tag"><option value="">All tags</option></select>
+  <span class="count" id="count"></span>
+</div>
+<main id="grid"></main>
+<footer id="foot"></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  var index = JSON.parse(document.getElementById('data').textContent);
+  var grid = document.getElementById('grid'), q = document.getElementById('q'), tag = document.getElementById('tag');
+  var tags = {}; index.plugins.forEach(function (p) { (p.tags || []).forEach(function (t) { tags[t] = 1; }); });
+  Object.keys(tags).sort().forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = t; tag.appendChild(o); });
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function size(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function card(p) {
+    var c = el('article', 'card');
+    c.appendChild(el('div', 'maker', p.author));
+    var h = el('h2', '', p.name); h.appendChild(el('small', '', 'v' + p.version)); c.appendChild(h);
+    if (p.description) c.appendChild(el('div', 'desc', p.description));
+    var meta = [size(p.size), p.format === 'mc' ? '.mc' : '.midiMixerPlugin'];
+    if (p.screens) meta.push('has its own screens');
+    if (p.minVersion) meta.push('needs MixerCraft ' + p.minVersion + '+');
+    c.appendChild(el('div', 'meta', meta.join(' · ')));
+    var chips = el('div', 'chips'); (p.tags || []).forEach(function (t) { chips.appendChild(el('span', 'chip', t)); }); c.appendChild(chips);
+    var a = el('div', 'actions'), d = el('a', 'btn primary', 'Download'); d.href = p.file; d.setAttribute('download', ''); a.appendChild(d);
+    if (p.homepage && /^https?:/.test(p.homepage)) { var w = el('a', 'btn', 'Website'); w.href = p.homepage; a.appendChild(w); }
+    c.appendChild(a); return c;
+  }
+  function render() {
+    var term = q.value.trim().toLowerCase(), t = tag.value;
+    var list = index.plugins.filter(function (p) {
+      if (t && (p.tags || []).indexOf(t) < 0) return false;
+      return !term || [p.name, p.author, p.description, p.id, (p.tags || []).join(' ')].join(' ').toLowerCase().indexOf(term) !== -1;
+    });
+    grid.textContent = '';
+    list.forEach(function (p) { grid.appendChild(card(p)); });
+    if (!list.length) grid.appendChild(el('div', 'empty', 'No plugins match your search.'));
+    document.getElementById('count').textContent = list.length + ' plugin' + (list.length === 1 ? '' : 's');
+  }
+  q.addEventListener('input', render); tag.addEventListener('change', render); render();
+  document.getElementById('foot').textContent = 'Generated ' + index.generated + ' · index format ' + index.format + ' v' + index.version;
+})();
+</script>
+</body>
+</html>
