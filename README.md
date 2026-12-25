@@ -16,8 +16,12 @@ scripts/      validate.py (checks), build_index.py (builds the site), gallery.ht
 .github/      pull request checks and the Pages publishing workflow
 ```
 
-`plugins/Discord.mc` is the first plugin: Discord voice controls (microphone, incoming volume, mute, deafen,
-push-to-talk, input sensitivity, and a volume fader for every person in your voice channel).
+| Package | What it controls |
+|---|---|
+| `plugins/Discord.mc` | Discord voice: microphone, incoming volume, mute, deafen, push-to-talk, input sensitivity and a fader for every person in your voice channel |
+| `plugins/KeyLights.mc` | Elgato Key Lights: on and off, brightness, temperature and colour |
+| `plugins/ObsStudio.mc` | OBS Studio: audio faders and meters, scenes, sources, filters, streaming, recording, replay buffer and virtual camera |
+| `plugins/PhilipsHue.mc` | Philips Hue: lights, rooms, zones and scenes |
 
 ## How it works
 
