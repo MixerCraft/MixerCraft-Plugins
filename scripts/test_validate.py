@@ -112,6 +112,24 @@ class Site(unittest.TestCase):
         self.assertTrue((d / "site" / "plugins" / "One.mc").is_file())
         self.assertIn("One", (d / "site" / "index.html").read_text())
 
+    def test_icons_become_small_pngs(self):
+        import base64
+        import build_index
+        try:
+            import cairosvg
+        except (ImportError, OSError):
+            self.skipTest("cairosvg is not installed")
+        d = Path(tempfile.mkdtemp())
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 5"><rect width="10" height="5"/></svg>'
+        png = cairosvg.svg2png(bytestring=svg.encode(), output_width=20, output_height=10)
+        for name, icon, content in (("Svg.mc", "icon.svg", svg), ("Png.mc", "icon.png", png)):
+            make_zip(d / name, manifest=dict(GOOD, icon=icon), files={"index.js": "1", icon: content})
+            out = base64.b64decode(build_index.store_icon(d / name))
+            self.assertEqual(out[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual((int.from_bytes(out[16:20], "big"), int.from_bytes(out[20:24], "big")), (96, 96))
+        make_zip(d / "Broken.mc", files={"index.js": "1", "icon.svg": "not a picture"})
+        self.assertIsNone(build_index.store_icon(d / "Broken.mc"))
+
 
 if __name__ == "__main__":
     unittest.main()
