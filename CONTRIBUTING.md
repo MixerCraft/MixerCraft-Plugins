@@ -33,4 +33,4 @@ Fill in the `mixercraft` block of `plugin.json`:
 }
 ```
 
-Add a `PAGE.md` (MixerCraft shows it as the plugin's information page) and an `icon`.
+Add a `PAGE.md` (MixerCraft shows it as the plugin's information page) and an `icon` (a square `.svg` or `.png`; the store shows it beside the plugin).
