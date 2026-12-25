@@ -11,6 +11,13 @@
 5. After the merge the store rebuilds itself within a couple of minutes. MixerCraft's **Store › Plugins** page and the
    [gallery](https://mixercraft.github.io/MixerCraft-Plugins/) pick it up.
 
+## Plugins for lights
+
+Tag the plugin `light` and end each channel id with `:bri` (brightness), `:tmp` (colour temperature), `:hue` or
+`:sat`, with the same text before the colon for one light, such as `desk:bri` and `desk:tmp`. Report `muted` on the
+`:bri` channel while the light is off. MixerCraft then shows the channel as a light, with colour knobs and an on/off
+bulb. See [Lights](https://github.com/MixerCraft/MixerCraft/blob/main/docs/PLUGINS.md#lights).
+
 ## What reviewers look for
 
 Plugins run code on people's computers, so review is about trust:
