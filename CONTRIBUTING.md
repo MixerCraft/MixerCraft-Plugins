@@ -18,6 +18,33 @@ Tag the plugin `light` and end each channel id with `:bri` (brightness), `:tmp` 
 `:bri` channel while the light is off. MixerCraft then shows the channel as a light, with colour knobs and an on/off
 bulb. See [Lights](https://github.com/MixerCraft/MixerCraft/blob/main/docs/PLUGINS.md#lights).
 
+## Keep the lists short: sub-menus
+
+In the channel and button lists, each plugin is one row that opens its own menu. Sort your channels and actions into
+folders with `group(id, path, label)`: `id` is the channel or button action, `path` the folders it goes in (up to
+three) and `label` its short name inside them.
+
+```js
+let group, ui;
+try { ({ group, ui } = require('mixercraft-plugin')); } catch { /* MIDI Mixer, which has neither */ }
+
+if (typeof group === 'function') group('scene:Gaming', ['Scenes'], 'Gaming');
+```
+
+- Group by what people look for: the light, room or scene first, then what to do with it.
+- Keep names complete (`Scene: Gaming`), because the full name is what shows once something is chosen.
+- A plugin with more than 8 things and no `group` calls is split by the `Something: ` its names start with.
+
+## Levels on your own pages: channel strips
+
+If your plugin has a page of its own, show each level as a mixer strip with `ui.strip(channelId, label)` rather than a
+slider. It draws the fader, meter and mute button, or colour knobs and a bulb for a light, from the channel itself.
+Put several in `ui.row(strips, { wrap: true })`, and fall back to `ui.slider` when `ui.strip` is not a function. See
+[Plugin screens](https://github.com/MixerCraft/MixerCraft/blob/main/docs/PLUGIN_SCREENS.md#channel-strips).
+
+Checking for these functions lets one package run in older versions of MixerCraft, so you do not need to raise
+`minVersion` for them.
+
 ## What reviewers look for
 
 Plugins run code on people's computers, so review is about trust:
