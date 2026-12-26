@@ -16,7 +16,8 @@
 Tag the plugin `light` and end each channel id with `:bri` (brightness), `:tmp` (colour temperature), `:hue` or
 `:sat`, with the same text before the colon for one light, such as `desk:bri` and `desk:tmp`. Report `muted` on the
 `:bri` channel while the light is off. MixerCraft then shows the channel as a light, with colour knobs and an on/off
-bulb. See [Lights](https://github.com/MixerCraft/MixerCraft/blob/main/docs/PLUGINS.md#lights).
+bulb. A button can solo a light, which turns your other lights in the same folder off; give a channel that stands for
+every light at once `stripStyle(id, { solo: false })`. See [Lights](https://github.com/MixerCraft/MixerCraft/blob/main/docs/PLUGINS.md#lights).
 
 ## Keep the lists short: sub-menus
 
