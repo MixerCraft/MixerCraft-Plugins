@@ -38,9 +38,30 @@ if (typeof group === 'function') group('scene:Gaming', ['Scenes'], 'Gaming');
 ## Levels on your own pages: channel strips
 
 If your plugin has a page of its own, show each level as a mixer strip with `ui.strip(channelId, label)` rather than a
-slider. It draws the fader, meter and mute button, or colour knobs and a bulb for a light, from the channel itself.
-Put several in `ui.row(strips, { wrap: true })`, and fall back to `ui.slider` when `ui.strip` is not a function. See
+slider. It draws the fader, meter, mute and Solo buttons, or colour knobs and a bulb for a light, from the channel
+itself. Put several in `ui.row(strips, { wrap: true })`, and fall back to `ui.slider` when `ui.strip` is not a
+function. See
 [Plugin screens](https://github.com/MixerCraft/MixerCraft/blob/main/docs/PLUGIN_SCREENS.md#channel-strips).
+
+## Give each channel the right strip
+
+Every channel gets a level meter, a mute button and a Solo button unless you say otherwise, on the Mixer page as well
+as on your own pages. Leave out what makes no sense for a channel:
+
+```js
+let stripStyle;
+try { ({ stripStyle } = require('mixercraft-plugin')); } catch { /* MIDI Mixer */ }
+
+if (typeof stripStyle === 'function') {
+  stripStyle('mic', { solo: false });       // no Solo button
+  stripStyle('speed', { meter: false });    // no level meter
+  stripStyle('fan', { button: 'power' });   // an on/off bulb instead of mute, no meter or Solo
+}
+```
+
+`button` is `'mute'`, `'power'` or `'screen'` (a dim button). Solo mutes the other channels in the same sub-menu
+group, so turn it off where that would be surprising. The full description is under
+[Choosing what a strip has](https://github.com/MixerCraft/MixerCraft/blob/main/docs/PLUGIN_SCREENS.md#choosing-what-a-strip-has).
 
 Checking for these functions lets one package run in older versions of MixerCraft, so you do not need to raise
 `minVersion` for them.
