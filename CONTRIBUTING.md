@@ -6,7 +6,8 @@
 2. Fork this repository and put the package in `plugins/`. The file name is free (letters, digits, spaces and `. _ -`);
    the plugin's `id` is what identifies it, so an update **replaces** the old file with a package that has the same `id`
    and a higher `version`.
-3. Run `python scripts/validate.py`. It runs the checks that GitHub runs on your pull request.
+3. Run `python scripts/validate.py`, and `node --test tests/*.test.js` for plugins that have behaviour tests (Node.js 22
+   and `unzip`). GitHub runs both on your pull request.
 4. Open a pull request. Automated checks run; a maintainer reads the code, and merges when it is good.
 5. After the merge the store rebuilds itself within a couple of minutes. MixerCraft's **Store › Plugins** page and the
    [gallery](https://mixercraft.github.io/MixerCraft-Plugins/) pick it up.
