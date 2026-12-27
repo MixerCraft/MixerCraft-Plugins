@@ -2,10 +2,7 @@
 
 The community plugin store for MixerCraft.
 
-> [!NOTE]
-> This repository is a draft and is still being built. Profiles and file formats may change.
-
-**Browse and search:** `https://mixercraft.github.io/MixerCraft-Plugins/` (once GitHub Pages is switched on, see below).
+**Browse and search:** `https://mixercraft.github.io/MixerCraft-Plugins/`.
 Inside MixerCraft, open **Store › Plugins** to search and install directly.
 
 ## What is here
@@ -32,13 +29,6 @@ code and merges. The Pages workflow then runs `scripts/build_index.py`, which wr
   size and SHA-256. MixerCraft refuses a download that does not match.
 - `index.html`: the search gallery.
 - `plugins/`: the packages themselves.
-
-## Publishing (one time)
-
-1. Create the repository `MixerCraft/MixerCraft-Plugins` and push this folder to `main`.
-2. **Settings › Pages › Build and deployment › Source: GitHub Actions.**
-3. Run the *Publish the plugin store* workflow (or push any change).
-4. Optionally, protect `main` so that pull requests need the *Validate plugins* check and a maintainer's approval.
 
 ## Packages
 
