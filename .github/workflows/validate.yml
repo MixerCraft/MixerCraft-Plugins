@@ -1,0 +1,28 @@
+name: Validate plugins
+
+# One click for contributors: the same checks as in CONTRIBUTING.md, run on GitHub.
+# In your fork, open Actions > Validate plugins > Run workflow and pick your branch.
+# It only checks. Nothing is committed or published.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the icon renderer
+        run: pip install cairosvg==2.9.1
+      - name: Check every plugin package
+        run: python scripts/validate.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: The plugins behave as they should
+        run: node --test tests/*.test.js

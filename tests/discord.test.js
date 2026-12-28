@@ -1,15 +1,15 @@
 // Behaviour tests for plugins/Discord.mc: the package is unpacked and its own code is run against a
-// pretend Discord and a pretend MixerCraft. Run with:  node --test tests/*.test.js  (needs `unzip`).
+// pretend Discord and a pretend MixerCraft. Run with:  node --test tests/*.test.js
 
 const { test, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const unzip = require("./unzip");
 
 const plugin = fs.mkdtempSync(path.join(os.tmpdir(), "discord-plugin-"));
-execFileSync("unzip", ["-q", path.join(__dirname, "..", "plugins", "Discord.mc"), "-d", plugin]);
+unzip(path.join(__dirname, "..", "plugins", "Discord.mc"), plugin);
 after(() => fs.rmSync(plugin, { recursive: true, force: true }));
 
 const { Controller } = require(path.join(plugin, "lib/controller.js"));

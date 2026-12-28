@@ -11,7 +11,7 @@ Inside MixerCraft, open **Store › Plugins** to search and install directly.
 plugins/      one package per plugin: <Name>.mc  (or <Name>.midiMixerPlugin)
 scripts/      validate.py (checks), build_index.py (builds the site), gallery.html (the search page), tests
 tests/        behaviour tests that run a package's own code against a pretend program (Discord)
-.github/      the workflow that checks every change, then publishes the store
+.github/      workflows: one that tests and publishes the store, and a one-click check for forks
 ```
 
 | Package | What it controls |
