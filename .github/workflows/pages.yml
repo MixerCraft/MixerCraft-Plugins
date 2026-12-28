@@ -1,44 +1,58 @@
-name: Publish the plugin store
+name: Validate and publish plugins
 
-# Builds the search gallery and index.json and publishes them with GitHub Pages.
+# One run does both, in order: every change is checked, and the plugin store is published
+# only when the checks pass. Pull requests are checked and never published.
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install cairosvg==2.9.1   # draws the store icons
-      - run: python -m unittest scripts/test_validate.py
-      - run: python scripts/validate.py
-      - run: python scripts/build_index.py --out site
-      - uses: actions/configure-pages@v5
+      - name: Install the icon renderer
+        run: pip install cairosvg==2.9.1
+      - name: The checks themselves work
+        run: python -m unittest scripts/test_validate.py -v
+      - name: Check every plugin package
+        run: python scripts/validate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: The plugins behave as they should
+        run: node --test tests/*.test.js
+      - name: The store builds
+        run: python scripts/build_index.py --out site
+      # Keep the store just built, so what is published is exactly what was checked.
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: site
 
-  deploy:
-    needs: build
+  publish:
+    needs: validate # skipped when any check fails
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
       - id: deployment
         uses: actions/deploy-pages@v4

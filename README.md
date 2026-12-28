@@ -11,7 +11,7 @@ Inside MixerCraft, open **Store › Plugins** to search and install directly.
 plugins/      one package per plugin: <Name>.mc  (or <Name>.midiMixerPlugin)
 scripts/      validate.py (checks), build_index.py (builds the site), gallery.html (the search page), tests
 tests/        behaviour tests that run a package's own code against a pretend program (Discord)
-.github/      pull request checks and the Pages publishing workflow
+.github/      the workflow that checks every change, then publishes the store
 ```
 
 | Package | What it controls |
@@ -24,7 +24,7 @@ tests/        behaviour tests that run a package's own code against a pretend pr
 ## How it works
 
 You add a package in a pull request. The checks (`scripts/validate.py`) prove it is well formed. A maintainer reads the
-code and merges. The Pages workflow then runs `scripts/build_index.py`, which writes:
+code and merges. Once the checks pass, the same workflow runs `scripts/build_index.py`, which writes:
 
 - `index.json`: the catalogue MixerCraft reads (format `mixercraft-plugin-index`, version 1), with each package's
   size and SHA-256. MixerCraft refuses a download that does not match.
